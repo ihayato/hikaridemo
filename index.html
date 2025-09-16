@@ -1,0 +1,337 @@
+<!doctype html>
+<html lang="ja">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>クリプトニンジャでんき｜にんプラトークンが還元される新しい電気サービス</title>
+    <meta name="description" content="利用料金に応じて『にんプラトークン』が還元される、まったくあたらしい還元プログラムをもった電気サービス『クリプトニンジャでんき』のLP。" />
+    <meta name="theme-color" content="#1d4ed8" />
+    <meta property="og:type" content="website" />
+    <meta property="og:title" content="クリプトニンジャでんき" />
+    <meta property="og:description" content="利用料金に応じて『にんプラトークン』が還元。まったくあたらしい還元プログラムをもった電気サービス。" />
+    <meta property="og:image" content="keyvisual.png" />
+    <meta property="og:image:width" content="1280" />
+    <meta property="og:image:height" content="720" />
+    <meta property="og:image:type" content="image/png" />
+    <meta name="twitter:card" content="summary_large_image" />
+    <link rel="icon" href="icon.png" type="image/png" />
+    <link rel="apple-touch-icon" href="icon.png" />
+    <style>
+      :root {
+        --brand-500: #3b82f6;
+        --brand-600: #2563eb;
+        --brand-700: #1d4ed8;
+        --brand-800: #1e40af;
+        --bg: #ffffff;
+        --text: #0f172a;
+        --muted: #374151;
+        --border: #e2e8f0;
+        --accent-bg: #f3f8ff;
+      }
+      * { box-sizing: border-box; }
+      html, body { height: 100%; }
+      body {
+        margin: 0;
+        color: var(--text);
+        background: var(--bg);
+        font-family: ui-sans-serif, system-ui, -apple-system, "Segoe UI", "Noto Sans JP", "Hiragino Kaku Gothic ProN", Meiryo, Helvetica, Arial, sans-serif;
+        line-height: 1.65;
+        text-rendering: optimizeLegibility;
+        -webkit-font-smoothing: antialiased;
+      }
+      a { color: var(--brand-700); text-decoration: none; }
+      a:hover { text-decoration: underline; }
+      img { max-width: 100%; display: block; height: auto; }
+      .container { max-width: 1120px; margin: 0 auto; padding: 0 20px; }
+
+      .skip-link {
+        position: absolute; left: -999px; top: -999px;
+      }
+      .skip-link:focus {
+        left: 12px; top: 12px; z-index: 1000; background: var(--brand-700); color: #fff; padding: 8px 12px; border-radius: 8px;
+      }
+
+      header {
+        position: sticky; top: 0; z-index: 50; background: rgba(255,255,255,0.9);
+        backdrop-filter: saturate(180%) blur(8px);
+        border-bottom: 1px solid var(--border);
+      }
+      .nav {
+        display: flex; align-items: center; justify-content: flex-start;
+        min-height: 64px;
+      }
+      .logo {
+        display: inline-flex; align-items: center; gap: 10px; color: var(--text); font-weight: 700; font-size: 18px;
+      }
+      .logo-img { width: 28px; height: 28px; border-radius: 6px; object-fit: contain; display: block; }
+      header .logo-img { width: 320px; height: auto; }
+      .nav-links { display: flex; gap: 18px; align-items: center; margin-left: auto; }
+      .nav-links a { color: var(--text); font-weight: 600; }
+      .nav-links a.cta {
+        color: #fff;
+        background: linear-gradient(135deg, var(--brand-600), var(--brand-800));
+        padding: 10px 16px; border-radius: 12px; border: 0;
+        box-shadow: 0 6px 16px rgba(37,99,235,0.28);
+        transition: transform .05s ease, filter .15s ease, box-shadow .15s ease;
+      }
+      .nav-links a.cta:hover { filter: brightness(1.02); text-decoration: none; box-shadow: 0 8px 22px rgba(37,99,235,0.32); }
+
+      .container-wide { max-width: 1280px; margin: 0 auto; padding: 0 20px; }
+
+      .hero {
+        background: linear-gradient(#fbfdff, #ffffff);
+        padding: 32px 0 32px;
+      }
+      .eyebrow { display: inline-block; font-weight: 700; color: var(--brand-700); background: #e9f1ff; padding: 6px 10px; border-radius: 999px; font-size: 13px; }
+      .hero h1 { margin: 12px 0 12px; font-size: clamp(28px, 4.2vw, 44px); line-height: 1.15; letter-spacing: 0.2px; text-align: center; }
+      .text-gradient { font-weight: 800; background: linear-gradient(135deg, var(--brand-600), var(--brand-800)); -webkit-background-clip: text; background-clip: text; -webkit-text-fill-color: transparent; color: transparent; }
+      .hero p.lead { margin: 0 auto 16px; color: var(--muted); font-size: clamp(15px, 2.4vw, 18px); max-width: 760px; text-align: center; }
+      .hero-ctas { display: flex; gap: 12px; flex-wrap: wrap; margin: 18px 0 4px; justify-content: center; }
+      .btn { display: inline-flex; align-items: center; gap: 8px; font-weight: 700; border-radius: 12px; padding: 12px 16px; border: 2px solid transparent; cursor: pointer; transition: transform .05s ease; }
+      .btn:active { transform: translateY(1px); }
+      .btn-primary { background: var(--brand-700); color: #fff; }
+      .btn-primary:hover { background: var(--brand-800); text-decoration: none; }
+      .btn-outline { background: #fff; color: var(--brand-700); border-color: var(--brand-600); }
+      .btn-outline:hover { background: #f5f9ff; text-decoration: none; }
+
+      .hero-bullets { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 12px; margin-top: 20px; }
+      .hero-bullets .item { display: flex; gap: 8px; align-items: center; background: #ffffff; border: 1px solid var(--border); border-radius: 12px; padding: 10px 12px; }
+      .hero-bullets .dot { width: 8px; height: 8px; border-radius: 999px; background: var(--brand-600); }
+
+      .hero-kv { position: relative; aspect-ratio: 16 / 9; max-width: 1280px; margin: 0 auto; border-radius: 16px; overflow: hidden; background: #f6f9ff; display: grid; place-items: center; }
+      .hero-kv img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; display: block; }
+      .kv-placeholder { width: 100%; height: 100%; display: grid; place-items: center; color: #6b7280; font-weight: 700; letter-spacing: 0.4px; background: repeating-linear-gradient(45deg, #f5f9ff, #f5f9ff 10px, #eef4ff 10px, #eef4ff 20px); }
+
+      section { padding: 32px 0 40px; }
+      .section-title { font-size: clamp(24px, 3.8vw, 36px); margin: 0 0 12px; text-align: center; }
+      .section-lead { color: var(--muted); margin: 0 0 20px; }
+
+      .features { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 18px; }
+      .feature { border: 1px solid var(--border); border-radius: 14px; padding: 16px; background: #fff; }
+      .feature h3 { margin: 4px 0 8px; font-size: 18px; }
+      .feature p { margin: 0; color: var(--muted); font-size: 15px; }
+
+      /* Stylish numbered badges for feature blocks */
+      .features.step-list { counter-reset: step; }
+      .features.step-list .feature { position: relative; padding: 18px 16px 16px 16px; }
+      .features.step-list .feature h3 { position: relative; padding-left: 44px; display: flex; align-items: center; min-height: 30px; }
+      .features.step-list .feature h3::before {
+        counter-increment: step;
+        content: counter(step);
+        position: absolute; left: 0; top: 50%; transform: translateY(-50%);
+        width: 30px; height: 30px; border-radius: 999px;
+        display: grid; place-items: center; color: #fff; font-weight: 800; font-size: 14px;
+        background: linear-gradient(135deg, var(--brand-600), var(--brand-800));
+        box-shadow: 0 4px 12px rgba(37,99,235,0.22);
+      }
+
+      /* Promo (Anime) block */
+      .promo .card { display: grid; grid-template-columns: 1.05fr 0.95fr; gap: 24px; align-items: center; border: 1px solid var(--border); border-radius: 16px; padding: 24px; background: #fff; }
+      .promo .copy h2 { margin: 8px 0 6px; font-size: clamp(22px, 3.2vw, 32px); }
+      .promo .copy p { margin: 0; color: var(--muted); }
+      .promo .media { border-radius: 14px; overflow: hidden; border: 1px solid var(--border); aspect-ratio: 16 / 9; }
+      .promo .media img { width: 100%; height: 100%; object-fit: cover; display: block; }
+      .promo .copy .cta { margin-top: 12px; display: inline-flex; }
+
+      .token {
+        background: linear-gradient(135deg, #f1f7ff, #ffffff);
+        border-top: 1px solid var(--border);
+        border-bottom: 1px solid var(--border);
+      }
+      /* Token About - info block */
+      .token-info { display: grid; grid-template-columns: 1.1fr 0.9fr; gap: 24px; align-items: center; background: #fff; border: 1px solid var(--border); border-radius: 14px; padding: 20px; margin-bottom: 18px; }
+      .token-info h3 { margin: 6px 0 8px; font-size: clamp(18px, 2.8vw, 24px); }
+      .token-info p { margin: 0 0 8px; color: var(--muted); }
+      .token-info ul { margin: 4px 0 0; padding-left: 18px; color: var(--muted); font-size: 15px; }
+      .token-info li { margin: 4px 0; }
+      .token-info .visual { display: grid; place-items: center; }
+      .token-info .visual img { width: min(380px, 100%); height: auto; display: block; border-radius: 10px; box-shadow: 0 8px 24px rgba(2,6,23,0.06); border: 1px solid var(--border); }
+      .token .banner { position: relative; display: grid; grid-template-columns: 1fr; gap: 14px; align-items: center; justify-items: center; text-align: center; border: 1px solid var(--border); border-radius: 16px; padding: 40px 28px 44px; background: #ffffff; box-shadow: 0 8px 24px rgba(30,64,175,0.08); min-height: 240px; }
+      .token .banner h3 { margin: 0; font-size: clamp(22px, 3.2vw, 30px); }
+      .token .banner p { margin: 2px 0 0; color: var(--muted); font-size: 15px; }
+      .token .banner .visual { position: absolute; right: -6px; bottom: -10px; pointer-events: none; }
+      .token .banner .visual img { width: 160px; height: auto; display: block; transform: rotate(-6deg); filter: drop-shadow(0 6px 12px rgba(2,6,23,0.18)); }
+      .btn-lg { font-size: clamp(17px, 2.8vw, 20px); padding: 16px 28px; }
+      .btn-gradient { background: linear-gradient(135deg, var(--brand-600), var(--brand-800)); color: #fff; border: 0; box-shadow: 0 6px 16px rgba(37,99,235,0.28); }
+      .btn-gradient:hover { filter: brightness(1.02); text-decoration: none; box-shadow: 0 8px 22px rgba(37,99,235,0.32); }
+      .btn .arrow { transition: transform .15s ease; }
+      .btn:hover .arrow { transform: translateX(2px); }
+
+      footer { padding: 28px 0; color: #334155; }
+      .footer-grid { display: grid; grid-template-columns: 1fr; gap: 20px; align-items: center; border-top: 1px solid var(--border); padding-top: 18px; }
+      .footer-links { display: flex; gap: 16px; flex-wrap: wrap; justify-content: flex-end; justify-self: end; font-size: 14px; }
+      .small { font-size: 12px; color: #64748b; }
+
+      @media (max-width: 960px) {
+        .features { grid-template-columns: 1fr 1fr; }
+        .hero-bullets { grid-template-columns: 1fr; }
+        .token .banner { padding: 32px 24px 40px; min-height: 220px; }
+        .token .banner .visual img { width: 140px; }
+        .token-info { grid-template-columns: 1fr; }
+        .promo .card { grid-template-columns: 1fr; }
+      }
+      @media (max-width: 640px) {
+        .features { grid-template-columns: 1fr; }
+        .nav-links .hide-sm { display: none; }
+        header .logo-img { width: 220px; }
+        .token .banner { padding: 28px 20px 36px; min-height: 200px; }
+        .token .banner .visual img { width: 120px; }
+        .token-info { padding: 16px; }
+        .promo .card { padding: 16px; }
+      }
+
+      :focus-visible { outline: 2px solid var(--brand-600); outline-offset: 3px; border-radius: 6px; }
+      html { scroll-behavior: smooth; }
+    </style>
+  </head>
+  <body>
+    <a class="skip-link" href="#main">本文へスキップ</a>
+    <header>
+      <div class="container nav">
+        <a class="logo" href="#">
+          <img src="logo.png" alt="クリプトニンジャでんき" class="logo-img" />
+        </a>
+        <nav class="nav-links" aria-label="メインナビゲーション">
+          <a class="cta" href="https://example.com/" target="_blank" rel="noopener noreferrer">詳細はこちら</a>
+        </nav>
+      </div>
+    </header>
+
+    <main id="main">
+      <div class="container-wide">
+        <div class="hero-kv" aria-label="キービジュアル（1280×720）">
+          <img src="keyvisual.png" alt="クリプトニンジャでんき キービジュアル" />
+        </div>
+      </div>
+      <section class="hero">
+        <div class="container">
+          <div class="hero-head">
+            <h1>毎月の電気料金で<br>「<span class="text-gradient">にんプラトークン</span>」が貯まる！</h1>
+            <p class="lead">利用料金に応じて『にんプラトークン』が自動でもらえる、まったくあたらしい還元プログラムを備えた電気サービスです。いつもの暮らしのまま、楽しく・かしこく電気とトークンを。</p>
+            
+          </div>
+        </div>
+      </section>
+
+      <section id="promo-anime" class="promo">
+        <div class="container">
+          <div class="card">
+            <div class="copy">
+              <span class="eyebrow">テレビアニメでも大人気！</span>
+              <h2>クリプトニンジャが「でんき」サービスに進出！</h2>
+              <p>コミュニティ発の人気IPが、暮らしに身近な“電気の還元体験”をお届けします。作品のワクワクをそのまま、毎日の電気に。</p>
+            </div>
+            <div class="media">
+              <img src="keyvisual_anime.png" alt="テレビアニメ版 クリプトニンジャの横長キービジュアル" />
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <section id="about">
+        <div class="container">
+          <h2 class="section-title">クリプトニンジャでんきとは？</h2>
+          <p class="section-lead">電気の使い方はそのままに、毎月のご利用料金に応じて『にんプラトークン』が還元される電気サービスです。シンプルで分かりやすい仕組みで、暮らしに寄り添う新しい価値をご提供します。</p>
+          <div class="features step-list">
+            <div class="feature">
+              <h3>使うほど貯まる</h3>
+              <p>ご利用料金に応じて、にんプラトークンが自動で付与。特別な操作は不要です。</p>
+              <p class="small" style="margin-top:6px">※トークン受け取りにはFiNANCiEアカウントと連携が必要です</p>
+            </div>
+            <div class="feature">
+              <h3>品質と安心</h3>
+              <p>電気サービスの提供はリミックスポイント。安心してご利用いただけます。</p>
+            </div>
+            <div class="feature">
+              <h3>オンラインで完結</h3>
+              <p>お申込みからご利用開始までオンラインでスムーズ。お手続きは最短数分で完了します。</p>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <section id="token-about">
+        <div class="container">
+          <h2 class="section-title">トークンとは？</h2>
+          <div class="token-info">
+            <div class="copy">
+              <div style="margin-bottom:6px"><span class="eyebrow">ポイントと違い、価格が変動します</span></div>
+              <h3>「<span class="text-gradient">にんプラトークン</span>」は、株のように価格が動くデジタルアイテム</h3>
+              <p>ポイントは通常、価値が固定されていますが、トークンはFiNANCiEのマーケットで需要と供給により価格が上下します。</p>
+              <ul>
+                <li>市場で価格が決まる（上がる/下がる場合があります）</li>
+                <li>FiNANCiEアプリで売却し、日本円として出金が可能</li>
+                <li>価格変動リスクがあります。元本保証はありません</li>
+              </ul>
+            </div>
+            <div class="visual">
+              <img src="token_image01.png" alt="トークン価格のイメージ" />
+            </div>
+          </div>
+          <div class="features step-list">
+            <div class="feature">
+              <h3>電気を使う</h3>
+              <p>これまでどおりの生活でOK。毎月のご利用料金に応じて、付与対象額が決まります。</p>
+            </div>
+            <div class="feature">
+              <h3>自動で付与</h3>
+              <p>月ごとの締め後に、ルールに沿って『にんプラトークン』が自動付与されます。</p>
+            </div>
+            <div class="feature">
+              <h3>ためる・売る</h3>
+              <p>
+                トークンを集めると「<a href="https://cryptoninja-mobile.com/" target="_blank" rel="noopener noreferrer">クリプトニンジャモバイル（格安SIM）</a>」の還元率アップ！<br>
+                その他、トークンホルダーへの特典もご予定しています。<br>
+                トークンはFiNANCiEアプリで売却すれば、日本円として出金することも可能です。
+              </p>
+            </div>
+          </div>
+          <div class="hero-ctas" style="margin-top:16px;">
+            <a class="btn btn-outline" href="https://financie.jp/communities/ninjadaoplus/market" target="_blank" rel="noopener noreferrer">トークン価格を確認する</a>
+          </div>
+          
+        </div>
+      </section>
+
+      <section id="token" class="token">
+        <div class="container">
+          <div class="banner">
+            <div class="visual" aria-hidden="true">
+              <img src="taruto.png" alt="" />
+            </div>
+            <div>
+              <div style="margin-bottom:8px;"><span class="eyebrow">お得なでんきをはじめよう！</span></div>
+              <h3>電気料金やサービスの詳細はこちら</h3>
+            </div>
+            <div>
+              <a class="btn btn-gradient btn-lg" href="https://example.com/" target="_blank" rel="noopener noreferrer">詳細をみる <span class="arrow" aria-hidden="true">→</span></a>
+            </div>
+          </div>
+        </div>
+      </section>
+    </main>
+
+    <footer>
+      <div class="container">
+        <div class="footer-grid">
+          <div class="footer-links">
+            <a href="https://ikehaya.com/tokutei/" target="_blank" rel="noopener noreferrer">特定商取引法に基づく表記</a>
+            <a href="#">お問い合わせ</a>
+          </div>
+        </div>
+      </div>
+    </footer>
+  </body>
+  <script>
+    document.addEventListener('DOMContentLoaded', () => {
+      const targets = document.querySelectorAll('main p, main li');
+      targets.forEach(el => {
+        const html = el.innerHTML;
+        // Add <br> after every '。' unless it's already followed by a <br> or end.
+        const replaced = html.replace(/。(?!(?:<br\s*\/>|<br\s*>|$))/g, '。<br>');
+        if (replaced !== html) el.innerHTML = replaced;
+      });
+    });
+  </script>
+</html>
+</html>
